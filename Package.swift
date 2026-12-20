@@ -11,12 +11,17 @@ let package = Package(
     name: "TopBarKit",
     platforms: [.macOS(.v26)],
     products: [
-        .library(name: "TopBarKit", targets: ["TopBarKit"])
+        .library(name: "TopBarKit", targets: ["TopBarKit"]),
+        .library(name: "TopBarKitBuiltins", targets: ["TopBarKitBuiltins"]),
     ],
     targets: [
         .target(
             name: "TopBarKit",
             dependencies: ["SkyLightBridge"],
+            swiftSettings: swiftSettings
+        ),
+        .target(
+            name: "TopBarKitBuiltins",
             swiftSettings: swiftSettings
         ),
         .target(
@@ -37,6 +42,11 @@ let package = Package(
             name: "Minimal",
             dependencies: ["TopBarKit"],
             path: "Examples/Minimal"
+        ),
+        .executableTarget(
+            name: "SystemStatus",
+            dependencies: ["TopBarKit", "TopBarKitBuiltins"],
+            path: "Examples/SystemStatus"
         ),
     ]
 )
