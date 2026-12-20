@@ -23,11 +23,6 @@ let package = Package(
             name: "SkyLightBridge",
             swiftSettings: swiftSettings
         ),
-        .executableTarget(
-            name: "Minimal",
-            dependencies: ["TopBarKit"],
-            path: "Examples/Minimal"
-        ),
         .testTarget(
             name: "TopBarKitTests",
             dependencies: ["TopBarKit", "SkyLightBridge"],
@@ -37,6 +32,11 @@ let package = Package(
             name: "SkyLightBridgeTests",
             dependencies: ["SkyLightBridge"],
             swiftSettings: swiftSettings
+        ),
+        .executableTarget(
+            name: "Minimal",
+            dependencies: ["TopBarKit"],
+            path: "Examples/Minimal"
         ),
     ]
 )
