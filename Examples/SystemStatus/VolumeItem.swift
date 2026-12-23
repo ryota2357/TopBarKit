@@ -61,7 +61,7 @@ private struct VolumePopup: PopupContent {
                     .width(150)
                 Gap(8)
                 Item(percent(volume.level))
-                    .width(36, alignment: .right)
+                    .width(42, alignment: .right)
             }
         } else if volume.isMuteSupported {
             Item(volume.isMuted ? "Unmute" : "Mute")

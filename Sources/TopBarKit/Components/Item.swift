@@ -1,6 +1,9 @@
 import SwiftUI
 
-/// A single piece of text or an SF Symbol.
+/// A single line of text or an SF Symbol.
+///
+/// Text stays on one line: when it doesn't fit in the available width—such as with ``BarContent/width(_:alignment:)``
+/// or ``PopupContent/width(_:alignment:)``—it is truncated with an ellipsis instead of wrapping.
 ///
 /// Inside a ``Bar``, an item is as tall as the bar's inner height, with its content centered vertically, as if it were
 /// framed with `frame(maxHeight: .infinity)` in SwiftUI. So a background, border, or click handler applied to it fills
@@ -40,7 +43,7 @@ private struct ItemView: View {
     var body: some View {
         Group {
             switch content {
-            case .text(let text): Text(verbatim: text)
+            case .text(let text): Text(verbatim: text).lineLimit(1)
             case .symbol(let name): Image(systemName: name)
             }
         }
