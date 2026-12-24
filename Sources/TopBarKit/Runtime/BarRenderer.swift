@@ -11,7 +11,8 @@ extension EnvironmentValues {
     @Entry var fillsBarHeight = false
     @Entry var contentAxis = ContentAxis.horizontal
     // Mirrors `.foregroundStyle(_:)` so popups can inherit it without snapshotting the entire SwiftUI `EnvironmentValues`.
-    @Entry var inheritedForegroundStyle: AnyShapeStyle?
+    // OpenAppleMacros, which the Nix build uses, requires a default value even for optionals.
+    @Entry var inheritedForegroundStyle: AnyShapeStyle? = nil
     @Entry var defaultRegionMenuBarBehavior = SystemMenuBarBehavior.stay
 }
 

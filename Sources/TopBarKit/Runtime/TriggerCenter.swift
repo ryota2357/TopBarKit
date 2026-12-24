@@ -68,7 +68,8 @@ final class TriggerSubscription {
 }
 
 extension EnvironmentValues {
-    @Entry var triggerCenter: TriggerCenter?
+    // OpenAppleMacros, which the Nix build uses, requires a default value even for optionals.
+    @Entry var triggerCenter: TriggerCenter? = nil
 }
 
 struct TriggerModifier: ViewModifier {
